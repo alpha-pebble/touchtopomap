@@ -1,0 +1,74 @@
+{
+  "name": "touchtopomap",
+  "version": "1.5.2",
+  "private": true,
+  "keywords": [
+    "pebble-app"
+  ],
+  "author": "alpha-pebble",
+  "dependencies": {},
+  "pebble": {
+    "displayName": "TouchTopoMap",
+    "uuid": "5d8c5b88-5d7a-4b35-877c-49ff4a47ad6c",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "emery"
+    ],
+    "enableMultiJS": true,
+    "watchapp": {
+      "watchface": false
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        }
+      ]
+    },
+    "messageKeys": [
+      "CMD",
+      "W_INBOX",
+      "V_DX",
+      "V_DY",
+      "V_ZOOM",
+      "V_LAYER",
+      "V_SEQ",
+      "V_QUICK",
+      "F_SEQ",
+      "F_META",
+      "F_OFF",
+      "F_DATA",
+      "F_TOKEN",
+      "PALETTE",
+      "MPP_CM",
+      "MARK",
+      "MARK_Q",
+      "STATUS",
+      "DECL"
+    ],
+    "capabilities": [
+      "location"
+    ],
+    "manifestVersion": 2,
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "To show where you are on the map",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "tile.opentopomap.org"
+          ]
+        },
+        "reason": "To load the map",
+        "required": true
+      }
+    ]
+  }
+}
