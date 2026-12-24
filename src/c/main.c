@@ -218,19 +218,21 @@ static void draw_scale_bar(GContext *ctx) {
   }
   if (pick < 0) return;
 
-  int y = FH - 12, x = 6;
-  graphics_context_set_stroke_color(ctx, GColorBlack);
-  graphics_context_set_stroke_width(ctx, 3);
-  graphics_draw_line(ctx, GPoint(x, y), GPoint(x + px, y));
+  // White on a dark plate, like the bearing across from it: straight on the map the
+  // label disappeared among roads and contours.
+  int y = FH - 10, x = 6;
+  int plate = (px > 40 ? px : 40) + 9;         // the longest label needs 40
+  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_fill_rect(ctx, GRect(2, FH - 34, plate, 31), 3, GCornersAll);
   graphics_context_set_stroke_color(ctx, GColorWhite);
   graphics_context_set_stroke_width(ctx, 1);
   graphics_draw_line(ctx, GPoint(x, y), GPoint(x + px, y));
   graphics_draw_line(ctx, GPoint(x, y - 3), GPoint(x, y + 3));
   graphics_draw_line(ctx, GPoint(x + px, y - 3), GPoint(x + px, y + 3));
 
-  graphics_context_set_text_color(ctx, GColorBlack);
+  graphics_context_set_text_color(ctx, GColorWhite);
   graphics_draw_text(ctx, lbl[pick], fonts_get_system_font(FONT_KEY_GOTHIC_14),
-                     GRect(x + 2, y - 20, 80, 16), GTextOverflowModeFill,
+                     GRect(x, FH - 35, plate - 5, 16), GTextOverflowModeFill,
                      GTextAlignmentLeft, NULL);
 }
 
